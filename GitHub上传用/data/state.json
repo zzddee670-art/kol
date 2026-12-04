@@ -1,40 +1,14 @@
 {
   "template": {
     "subject": "合作邀约 - {{name}}",
-    "body": "{{name}} 您好，\n\n我们想和您聊一下产品合作，形式可以是置换或付费合作。\n\n期待您的回复。\n\n祝好，\n{{fromName}}",
-    "name": "默认模板",
-    "country": "",
-    "creatorType": "",
-    "language": "",
-    "platform": ""
+    "body": "{{name}} 您好，\n\n我们想和您聊一下产品合作，形式可以是置换或付费合作。\n\n期待您的回复。\n\n祝好，\n{{fromName}}"
   },
-  "templates": [
-    {
-      "id": "a5c109a1b7d848279bdb83dece3dc9ec",
-      "name": "日本",
-      "country": "日本",
-      "creatorType": "",
-      "language": "日语",
-      "platform": "",
-      "subject": "hhhh - {{name}}",
-      "body": "{{name}} konnnitiha\n\n祝好，\n{{fromName}}"
-    },
-    {
-      "id": "d76c14ec844a44a08124126fd53de49d",
-      "name": "韩国",
-      "country": "韩国",
-      "creatorType": "",
-      "language": "韩语",
-      "platform": "",
-      "subject": "kkkk - {{name}}",
-      "body": "{{name}} annnyong\n\n祝好，\n{{fromName}}"
-    }
-  ],
+  "templates": [],
   "settings": {
     "fromName": "",
     "fromEmail": "",
     "replyTo": "",
-    "smtpHost": "smtp.gmail.com",
+    "smtpHost": "",
     "smtpPort": 587,
     "username": "",
     "password": "",
@@ -43,15 +17,5 @@
     "delaySeconds": 2
   },
   "leads": [],
-  "logs": [
-    {
-      "at": "2026-12-04T10:29:59.381772+08:00",
-      "leadId": "138f13db78ff42bfa2efad0031418444",
-      "email": "zzddee670@gmail.com",
-      "name": "戦い",
-      "action": "send",
-      "status": "sent",
-      "message": "hhhh - 戦い"
-    }
-  ]
+  "logs": []
 }
