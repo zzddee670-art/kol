@@ -10,24 +10,24 @@
   },
   "templates": [
     {
-      "id": "4fc904a852294b908d0f0ccd21759617",
+      "id": "a5c109a1b7d848279bdb83dece3dc9ec",
       "name": "日本",
       "country": "日本",
       "creatorType": "",
       "language": "日语",
       "platform": "",
-      "subject": "hh - {{name}}",
-      "body": "{{name}} 様\n\nお世話になっております。\n\n弊社の商品とのコラボレーションをご提案させていただきたいです。\n交換（無償提供）または有償でのお取り組み、どちらでも対応可能です。\n\nご返信をお待ちしております。\n\nよろしくお願いいたします。\n\n{{fromName}}"
+      "subject": "hhhh - {{name}}",
+      "body": "{{name}} konnnitiha\n\n祝好，\n{{fromName}}"
     },
     {
-      "id": "f2b1ffae6b994ee19c7efbab89918e0e",
+      "id": "d76c14ec844a44a08124126fd53de49d",
       "name": "韩国",
       "country": "韩国",
       "creatorType": "",
       "language": "韩语",
       "platform": "",
-      "subject": "1",
-      "body": "{{name}}님께\n\n안녕하세요.\n\n저희 제품과의 협업을 제안 드리고 싶습니다. 제품 증정(무상) 또는 유료 진행, 두 가지 방식 모두 가능합니다.\n\n회신 기다리겠습니다.\n\n좋은 하루 보내세요.\n\n{{fromName}}"
+      "subject": "kkkk - {{name}}",
+      "body": "{{name}} annnyong\n\n祝好，\n{{fromName}}"
     }
   ],
   "settings": {
@@ -45,13 +45,13 @@
   "leads": [],
   "logs": [
     {
-      "at": "2026-11-28T16:26:45.370359+08:00",
-      "leadId": "c0b068367b9349d2b0243e83e73df3e9",
+      "at": "2026-12-04T10:29:59.381772+08:00",
+      "leadId": "138f13db78ff42bfa2efad0031418444",
       "email": "zzddee670@gmail.com",
       "name": "戦い",
       "action": "send",
       "status": "sent",
-      "message": "hh - 戦い"
+      "message": "hhhh - 戦い"
     }
   ]
 }

@@ -23,6 +23,7 @@ import json
 import os
 import re
 import smtplib
+import socket
 import ssl
 import sys
 import threading
@@ -929,6 +930,60 @@ def build_message(settings: dict, lead: dict, render: dict) -> MIMEMultipart:
     return message
 
 
+def get_system_proxy() -> tuple[str, int] | None:
+    """获取系统 HTTP 代理，返回 (host, port) 或 None。
+
+    优先读环境变量 SMTP_PROXY / HTTP_PROXY / HTTPS_PROXY，
+    其次读 Windows 系统代理（IE 设置）。
+    """
+    for name in ("SMTP_PROXY", "HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
+        val = os.environ.get(name, "").strip()
+        if val:
+            val = val.replace("http://", "").replace("https://", "").rstrip("/")
+            if ":" in val:
+                h, p = val.rsplit(":", 1)
+                try:
+                    return (h, int(p))
+                except ValueError:
+                    pass
+    try:
+        import winreg
+        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                             r"Software\Microsoft\Windows\CurrentVersion\Internet Settings")
+        proxy_server, _ = winreg.QueryValueEx(key, "ProxyServer")
+        winreg.CloseKey(key)
+        if proxy_server:
+            proxy_server = str(proxy_server).replace("http://", "").replace("https://", "").rstrip("/")
+            if ":" in proxy_server:
+                h, p = proxy_server.rsplit(":", 1)
+                try:
+                    return (h, int(p))
+                except ValueError:
+                    pass
+    except Exception:
+        pass
+    return None
+
+
+def connect_via_proxy(proxy_host: str, proxy_port: int,
+                      target_host: str, target_port: int, timeout: int) -> socket.socket:
+    """通过 HTTP CONNECT 代理建立 TCP 隧道，返回 socket。"""
+    sock = socket.create_connection((proxy_host, proxy_port), timeout=timeout)
+    req = (f"CONNECT {target_host}:{target_port} HTTP/1.1\r\n"
+           f"Host: {target_host}:{target_port}\r\n\r\n").encode()
+    sock.sendall(req)
+    response = b""
+    while b"\r\n\r\n" not in response:
+        chunk = sock.recv(4096)
+        if not chunk:
+            break
+        response += chunk
+    if not response.startswith(b"HTTP/1.1 200"):
+        sock.close()
+        raise ConnectionError(f"代理连接失败：{response[:200]!r}")
+    return sock
+
+
 def deliver(settings: dict, lead: dict, render: dict) -> None:
     assert_sender_settings(settings)
     host = text_of(settings.get("smtpHost")).strip()
@@ -941,7 +996,17 @@ def deliver(settings: dict, lead: dict, render: dict) -> None:
         password = re.sub(r"\s+", "", password)
 
     message = build_message(settings, lead, render)
-    with smtplib.SMTP(host, port, timeout=15) as client:
+
+    proxy = get_system_proxy()
+
+    class _ProxiedSMTP(smtplib.SMTP):
+        def _get_socket(self, h, p, timeout, source_address=None):
+            if proxy is not None:
+                ph, pp = proxy
+                return connect_via_proxy(ph, pp, h, p, timeout)
+            return super()._get_socket(h, p, timeout, source_address)
+
+    with _ProxiedSMTP(host, port, timeout=20) as client:
         client.ehlo()
         if settings.get("useSsl"):
             client.starttls(context=ssl.create_default_context())
