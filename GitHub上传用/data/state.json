@@ -10,31 +10,31 @@
   },
   "templates": [
     {
-      "id": "3c5bdc512c8144a09913f6f0c5b58a7e",
-      "name": "新建模板",
-      "country": "",
+      "id": "4fc904a852294b908d0f0ccd21759617",
+      "name": "日本",
+      "country": "日本",
       "creatorType": "",
-      "language": "",
+      "language": "日语",
       "platform": "",
-      "subject": "合作邀约 - {{name}}",
-      "body": "{{name}} こんにちは\n祝好，\n{{fromName}}こんにちは"
+      "subject": "hh - {{name}}",
+      "body": "{{name}} 様\n\nお世話になっております。\n\n弊社の商品とのコラボレーションをご提案させていただきたいです。\n交換（無償提供）または有償でのお取り組み、どちらでも対応可能です。\n\nご返信をお待ちしております。\n\nよろしくお願いいたします。\n\n{{fromName}}"
     },
     {
-      "id": "3161b7d87c0244f6b6d56dbcc247984d",
-      "name": "日本",
-      "country": "",
+      "id": "f2b1ffae6b994ee19c7efbab89918e0e",
+      "name": "韩国",
+      "country": "韩国",
       "creatorType": "",
-      "language": "",
+      "language": "韩语",
       "platform": "",
-      "subject": "hhhh - {{name}}",
-      "body": "{{name}} こんにちは\n{{fromName}}"
+      "subject": "1",
+      "body": "{{name}}님께\n\n안녕하세요.\n\n저희 제품과의 협업을 제안 드리고 싶습니다. 제품 증정(무상) 또는 유료 진행, 두 가지 방식 모두 가능합니다.\n\n회신 기다리겠습니다.\n\n좋은 하루 보내세요.\n\n{{fromName}}"
     }
   ],
   "settings": {
     "fromName": "",
     "fromEmail": "",
     "replyTo": "",
-    "smtpHost": "",
+    "smtpHost": "smtp.gmail.com",
     "smtpPort": 587,
     "username": "",
     "password": "",
@@ -43,5 +43,15 @@
     "delaySeconds": 2
   },
   "leads": [],
-  "logs": []
+  "logs": [
+    {
+      "at": "2026-11-28T16:26:45.370359+08:00",
+      "leadId": "c0b068367b9349d2b0243e83e73df3e9",
+      "email": "zzddee670@gmail.com",
+      "name": "戦い",
+      "action": "send",
+      "status": "sent",
+      "message": "hh - 戦い"
+    }
+  ]
 }
